@@ -6,7 +6,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || !(u.origin === location.origin || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))) return;
   e.respondWith(caches.open(N).then(async c => {
-    try { const r = await fetch(e.request); if (r.ok || r.type === 'opaque') e.waitUntil(c.put(e.request, r.clone()).catch(() => {})); return r }
+    try { const r = await fetch(e.request, u.origin === location.origin ? { cache: 'no-cache' } : {}); if (r.ok || r.type === 'opaque') e.waitUntil(c.put(e.request, r.clone()).catch(() => {})); return r }
     catch (x) { return await c.match(e.request, { ignoreSearch: u.origin === location.origin }) || (e.request.mode === 'navigate' && await c.match('./')) || Response.error() }
   }));
 });
