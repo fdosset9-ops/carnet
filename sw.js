@@ -1,5 +1,5 @@
 /* Réseau d'abord ; la copie gardée sert quand il n'y a pas de réseau. */
-const N = 'carnet-v1', F = ['./', 'encre.js', 'supabase.js', 'config.js', 'base.js', 'icone.png', 'manifest.webmanifest'];
+const N = 'carnet-v3', F = ['./', 'encre.js', 'supabase.js', 'config.js', 'base.js', 'koi.js', 'icone.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(N).then(c => c.addAll(F))) });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('carnet-') && x !== N).map(x => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {

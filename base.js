@@ -1,6 +1,6 @@
 /* Connexion et sauvegarde Supabase, avec copie locale pour le hors ligne. */
 (() => {
-  const C = window.CARNET || {}, $ = i => document.getElementById(i), G = k => 'carnet-' + k;
+  const C = window.CARNET || {}, $ = i => document.getElementById(i), G = k => (C.nom || 'carnet') + '-' + k;
   const lire = k => { try { return JSON.parse(localStorage[G(k)] || 'null') } catch { return null } };
   const ecrire = (k, v) => { try { if (v == null) localStorage.removeItem(G(k)); else localStorage[G(k)] = JSON.stringify(v); return true } catch { return false } };
   const secrete = k => { if (/^sb_secret_/.test(k)) return true; try { return JSON.parse(atob(k.split('.')[1])).role === 'service_role' } catch { return false } };
@@ -8,6 +8,8 @@
   const montrer = b => { $('connexion').hidden = !b; document.documentElement.classList.toggle('ferme', b) };
   let sb, uid, docs = {}, file = {}, depuis = '', ecritures = 0, lecture = null, pousse = null;
   const ecoute = [];
+
+  if (window.bassin) { let fait; new MutationObserver(() => { if (!$('connexion').hidden && !fait) { fait = 1; bassin($('coKoi'), 4) } }).observe($('connexion'), { attributes: true }) }
 
   if (!C.url || !C.cle || secrete(C.cle)) {
     montrer(true); $('coForm').hidden = true;
